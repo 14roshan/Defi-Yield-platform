@@ -1,0 +1,11 @@
+node_modules
+artifacts
+cache
+typechain-types
+.env
+.DS_Store
+.next
+out
+
+# Tooling leftovers, not part of this project
+.github/modernize/

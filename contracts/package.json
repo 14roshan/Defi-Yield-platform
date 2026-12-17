@@ -1,0 +1,33 @@
+{
+  "name": "defi-yield-contracts",
+  "version": "0.1.0",
+  "description": "Demo ERC-4626 yield vault contracts",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "demo:local": "hardhat run scripts/demo.ts --network localhost",
+    "clean": "hardhat clean",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify.ts --network sepolia",
+    "demo:sepolia": "hardhat run scripts/demo.ts --network sepolia",
+    "e2e:sepolia": "hardhat run scripts/e2e.ts --network sepolia",
+    "e2e:local": "hardhat run scripts/e2e.ts --network localhost",
+    "migrate:sepolia": "hardhat run scripts/migrate-pool.ts --network sepolia",
+    "migrate:local": "hardhat run scripts/migrate-pool.ts --network localhost",
+    "state:local": "hardhat run scripts/state.ts --network localhost",
+    "state:sepolia": "hardhat run scripts/state.ts --network sepolia"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0",
+    "typescript": "~5.9.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

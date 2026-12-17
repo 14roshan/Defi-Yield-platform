@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  /* Banknote intaglio: security-paper ground, engraving ink. */
+  --color-paper: #e9eee9;
+  --color-panel: #f4f7f3;
+  --color-ink: #0f241d;
+  --color-ink-soft: #4a6158;
+  --color-rule: #c3d0c5;
+  --color-rule-soft: #d8e1d9;
+  /* Green reads as yield earned, oxblood as the platform's cut. */
+  --color-engrave: #176a49;
+  --color-engrave-deep: #0f4f36;
+  --color-seal: #8e3122;
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-azeret-mono), ui-monospace, monospace;
+
+  --radius-panel: 3px;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Figures line up in columns and never jitter as digits change. */
+.figures {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-engrave);
+  outline-offset: 2px;
+}
+
+/* Hide the number input spinners; the fields are for typed amounts. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
