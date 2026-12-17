@@ -1,6 +1,6 @@
 "use client";
 
-import { Panel, LedgerRow } from "./ui";
+import { Panel, PanelTitle, LedgerRow } from "./ui";
 import { formatAsset, formatBps, formatSharePrice, formatYieldPeriod } from "@/lib/format";
 import type { VaultData } from "@/hooks/useVault";
 
@@ -12,46 +12,35 @@ function growthSinceLaunch(sharePrice: bigint | undefined) {
 
 export function VaultSummary({ data }: { data: VaultData }) {
   const growth = growthSinceLaunch(data.sharePrice);
-  const feeBps = data.performanceFeeBps ?? 0n;
-  const netAprBps =
-    data.aprBps === undefined ? undefined : data.aprBps - (data.aprBps * feeBps) / 10_000n;
   const period = data.secondsPerYear;
   // A real-length year needs no explanation; a compressed one does.
   const compressed = period !== undefined && period < 365n * 86_400n;
 
   return (
-    <Panel className="flex flex-col">
-      <div className="px-6 pt-7 pb-6">
-        <p className="figures text-5xl leading-none tracking-tight text-ink sm:text-7xl">
-          {formatSharePrice(data.sharePrice)}
-        </p>
-        <p className="mt-3 text-sm text-ink-soft">
-          Test USDC for one yUSDC share
-          {growth !== undefined && growth > 0.000001 ? (
-            <span className="text-engrave">
-              , up {growth.toLocaleString("en-US", { maximumFractionDigits: 4 })}% since launch
-            </span>
-          ) : null}
-        </p>
-      </div>
-
-      <div className="border-t border-rule px-6 pt-2 pb-5">
+    <Panel>
+      <PanelTitle>Vault details</PanelTitle>
+      <div className="px-5 pt-2 pb-4">
         <LedgerRow
-          label={compressed ? "Rate per simulated year" : "Net yearly rate"}
-          hint="after the performance fee"
-          value={formatBps(netAprBps)}
-          tone="engrave"
+          label="Share price"
+          hint={
+            growth !== undefined && growth > 0.000001
+              ? `up ${growth.toLocaleString("en-US", { maximumFractionDigits: 4 })}% since launch`
+              : "test USDC for one yUSDC share"
+          }
+          value={formatSharePrice(data.sharePrice)}
+          unit="USDC"
+          tone={growth !== undefined && growth > 0.000001 ? "primary" : undefined}
+        />
+        <LedgerRow label="Total in the vault" value={formatAsset(data.totalAssets)} unit="USDC" />
+        <LedgerRow
+          label={compressed ? "Lending rate per simulated year" : "Lending rate"}
+          hint="set by the admin"
+          value={formatBps(data.aprBps)}
         />
         <LedgerRow
           label="One simulated year"
           hint="demo speed, set by the admin"
           value={formatYieldPeriod(period)}
-        />
-        <LedgerRow label="Total in the vault" value={formatAsset(data.totalAssets)} unit="USDC" />
-        <LedgerRow
-          label="Lending rate"
-          hint={compressed ? "paid per simulated year" : "simulated, set by the admin"}
-          value={formatBps(data.aprBps)}
         />
         <LedgerRow
           label="Deposit cap"
@@ -62,20 +51,20 @@ export function VaultSummary({ data }: { data: VaultData }) {
           label="Performance fee"
           hint="taken only from profit"
           value={formatBps(data.performanceFeeBps)}
-          tone="seal"
+          tone="danger"
         />
       </div>
 
       {compressed ? (
-        <p className="border-t border-rule bg-paper px-6 py-3 text-sm text-ink-soft">
+        <p className="border-t border-line px-5 py-3.5 text-xs leading-relaxed text-dim">
           Test deployment: the lending pool treats {formatYieldPeriod(period)} of real time as a
-          full year, so a deposit earns its yearly rate in that long. These are
-          annual-equivalent figures for the demo, not a real annualised APY.
+          full year, so a deposit earns its yearly rate in that long. These are annual-equivalent
+          figures for the demo, not a real annualised APY.
         </p>
       ) : null}
 
       {data.paused ? (
-        <p className="border-t border-rule bg-paper px-6 py-3 text-sm text-seal">
+        <p className="border-t border-line px-5 py-3.5 text-sm text-coral">
           Deposits are paused. Withdrawals still work.
         </p>
       ) : null}

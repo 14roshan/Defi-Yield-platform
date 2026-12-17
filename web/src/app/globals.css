@@ -1,43 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  /* Banknote intaglio: security-paper ground, engraving ink. */
-  --color-paper: #e9eee9;
-  --color-panel: #f4f7f3;
-  --color-ink: #0f241d;
-  --color-ink-soft: #4a6158;
-  --color-rule: #c3d0c5;
-  --color-rule-soft: #d8e1d9;
-  /* Green reads as yield earned, oxblood as the platform's cut. */
-  --color-engrave: #176a49;
-  --color-engrave-deep: #0f4f36;
-  --color-seal: #8e3122;
+  /* Night-desk terminal: deep indigo ground, one mint accent for yield. */
+  --color-night: #0b0d1a;
+  --color-card: #1a1d31;
+  --color-card-2: #232743;
+  --color-card-3: #2c3154;
+  --color-line: #333856;
+  --color-line-soft: #272b47;
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-azeret-mono), ui-monospace, monospace;
+  --color-chalk: #ffffff;
+  --color-muted: #9b9fbe;
+  --color-dim: #6c7193;
 
-  --radius-panel: 3px;
+  /* Mint is yield and every safe action; amber is a rate; coral is the cut. */
+  --color-mint: #4db45b;
+  --color-mint-deep: #3f9b4b;
+  --color-amber: #d8a14a;
+  --color-coral: #e0604c;
+
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: 8px;
 }
 
 html {
-  background: var(--color-paper);
+  background: var(--color-night);
+  color-scheme: dark;
 }
 
 body {
-  color: var(--color-ink);
+  color: var(--color-chalk);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 /* Figures line up in columns and never jitter as digits change. */
 .figures {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
 
+/* Column headings and stat labels, set the way the reference sets them. */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-engrave);
+  outline: 2px solid var(--color-mint);
   outline-offset: 2px;
 }
 
@@ -49,6 +63,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 input[type="number"] {
   -moz-appearance: textfield;
+}
+
+select option {
+  background: var(--color-card);
+  color: var(--color-chalk);
 }
 
 @media (prefers-reduced-motion: reduce) {

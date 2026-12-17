@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { usePublicClient } from "wagmi";
 import { parseAbiItem } from "viem";
 import type { Deployment } from "@/lib/contracts";
+import { useMounted } from "./useMounted";
 
 const depositEvent = parseAbiItem(
   "event Deposit(address indexed sender, address indexed owner, uint256 assets, uint256 shares)",
@@ -38,11 +39,12 @@ export type Activity = { entries: Entry[] };
 export function useActivity(deployment: Deployment | undefined) {
   const chainId = deployment?.chainId;
   const publicClient = usePublicClient({ chainId });
+  const mounted = useMounted();
 
   return useQuery({
     queryKey: ["activity", chainId],
     retry: false, // a plan that will not serve log queries will not start to
-    enabled: Boolean(publicClient && deployment),
+    enabled: mounted && Boolean(publicClient && deployment),
     placeholderData: keepPreviousData, // no flicker while it re-reads
     // Three log scans per run, so this is on a slow timer rather than every
     // block. A transaction refreshes it immediately through useVaultData.

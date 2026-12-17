@@ -1,20 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { useAccount } from "wagmi";
 import { ActivityPanel } from "@/components/ActivityPanel";
 import { ChainNotice } from "@/components/ChainNotice";
 import { DepositWithdraw } from "@/components/DepositWithdraw";
 import { PositionPanel } from "@/components/PositionPanel";
+import { StatsBar } from "@/components/StatsBar";
 import { VaultSummary } from "@/components/VaultSummary";
+import { VaultTable } from "@/components/VaultTable";
 import { useActivity } from "@/hooks/useActivity";
 import { useDeployment } from "@/hooks/useDeployment";
+import { useMounted } from "@/hooks/useMounted";
 import { useVaultData } from "@/hooks/useVault";
 
 export default function VaultPage() {
   const { address } = useAccount();
   const { chainId, deployment, unsupported } = useDeployment();
+  // A wallet can reconnect from storage before the page hydrates, so what it
+  // holds only reaches the markup once the client and the server agree.
+  const connected = useMounted() && Boolean(address);
   const data = useVaultData(deployment);
   const activity = useActivity(deployment);
+  // The list opens on load: with one vault, hiding the way in helps nobody.
+  const [open, setOpen] = useState(true);
 
   return (
     <>
@@ -22,11 +31,18 @@ export default function VaultPage() {
       {data.unreachable || unsupported ? (
         <ChainNotice chainId={chainId} unsupported={unsupported} />
       ) : null}
-      <div className="mt-8 flex flex-col gap-5 lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-start">
-        {/* Two independent columns on desktop; one sequence, activity last, on a phone. */}
-        <div className="contents lg:block lg:space-y-5">
-          <VaultSummary data={data} />
-          <div className="order-last">
+
+      <StatsBar data={data} connected={connected} />
+
+      <VaultTable
+        data={data}
+        connected={connected}
+        open={open}
+        onToggle={() => setOpen((v) => !v)}
+      >
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+          <div className="space-y-4">
+            <DepositWithdraw data={data} deployment={deployment} />
             <ActivityPanel
               entries={activity.data?.entries}
               deployment={deployment}
@@ -34,12 +50,12 @@ export default function VaultPage() {
               unavailable={activity.isError}
             />
           </div>
+          <div className="space-y-4">
+            <PositionPanel data={data} connected={connected} />
+            <VaultSummary data={data} />
+          </div>
         </div>
-        <div className="contents lg:block lg:space-y-5">
-          <DepositWithdraw data={data} deployment={deployment} />
-          <PositionPanel data={data} connected={Boolean(address)} />
-        </div>
-      </div>
+      </VaultTable>
     </>
   );
 }

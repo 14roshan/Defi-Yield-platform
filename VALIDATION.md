@@ -84,6 +84,13 @@ Found while making yield accrue from real time:
 14. **The deployer ended up with no test USDC.** Funding the 5,000,000 reserve
     emptied its balance, so a demo from the deploying wallet could not deposit.
     The script now mints what the reserve needs and leaves 50,000 behind.
+15. **Hydration failed after the redesign.** The header and the page read the
+    same batch of contract calls, and the header's segment commits first, so a
+    read could land between the server's render and the page's hydration — the
+    client then drew a figure the server never sent. A wallet reconnecting from
+    storage did the same to the portfolio figures. Chain reads and wallet state
+    are now gated behind `useMounted()`, built on `useSyncExternalStore` so the
+    server and the first client render always agree.
 
 ## 3. Contract tests
 
@@ -143,13 +150,16 @@ Driven in headless Chrome with a wallet injected at `window.ethereum` that signs
 with a real private key against the real network. Transactions are genuine and
 appear on Etherscan. **This is not the MetaMask extension UI** — see section 7.
 
+Re-run in full after the dashboard was rebuilt as a vault list; the figures
+below are from that run.
+
 Local (chain 31337) — **18 checks, all passing**:
 - The dashboard names the compressed year ("One simulated year: 5 minutes"),
   labels the rate as per simulated year, and states that these are not a real
   annualised APY
 - Approve and deposit 5,000 USDC
-- **Then nothing is touched.** Yield earned climbs 3.60 → 27.60 and Worth now
-  climbs with it, at 1.20 USDC a second against an expected 1.33
+- **Then nothing is touched.** Yield earned climbs 3.60 → 28.80 and Worth now
+  climbs with it, at 1.26 USDC a second against an expected 1.33
 - Admin panel shows the demo speed controls and the pool's position, with no
   reserve shortfall
 - Switching to a one-minute year takes effect on the user page without a reload,
@@ -164,6 +174,10 @@ Sepolia (chain 11155111) — passing:
   ([transaction](https://sepolia.etherscan.io/tx/0x4aa64e1008e72726fd59ea3517bd508c16c7f7d6ea392ec07cc913a45e8a00ea))
 - Yield earned climbs 0.288 → 1.440 over a minute with no transaction sent
 - Full withdrawal; position returns to zero
+
+The rebuilt dashboard was also checked at 390px wide (no horizontal overflow,
+the vault row stacks into labelled pairs) and on the admin page, and the console
+is clean on both, including after a reload with a wallet already connected.
 
 Earlier runs also checked: a wallet on an unsupported chain (mainnet) gets a clear
 notice rather than broken figures; at 375px wide there is no horizontal overflow

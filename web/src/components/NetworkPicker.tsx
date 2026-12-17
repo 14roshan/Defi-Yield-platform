@@ -22,8 +22,8 @@ export function NetworkPicker() {
           if (isConnected) switchChain({ chainId: next });
           else setViewChainId(next);
         }}
-        className={`rounded-panel border bg-panel px-2.5 py-2 text-sm hover:border-ink-soft ${
-          unsupported ? "border-seal text-seal" : "border-rule text-ink-soft"
+        className={`rounded-panel border bg-card-2 px-2.5 py-2.5 text-sm font-medium hover:border-muted ${
+          unsupported ? "border-coral text-coral" : "border-line text-chalk"
         }`}
       >
         {unsupported ? <option value="">Unsupported network</option> : null}

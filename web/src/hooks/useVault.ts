@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useAccount, useBlockNumber, useReadContracts } from "wagmi";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Deployment } from "@/lib/contracts";
+import { useMounted } from "./useMounted";
 
 /**
  * Every figure on screen is read straight from the chain, re-read on each new
@@ -12,6 +13,8 @@ import type { Deployment } from "@/lib/contracts";
 export function useVaultData(deployment: Deployment | undefined) {
   const { address } = useAccount();
   const queryClient = useQueryClient();
+  // Reads start after hydration, so the first client render matches the server's.
+  const mounted = useMounted();
   const chainId = deployment?.chainId;
   const { data: blockNumber } = useBlockNumber({ watch: true, chainId });
 
@@ -45,7 +48,7 @@ export function useVaultData(deployment: Deployment | undefined) {
       { ...strategy!, functionName: "investedAssets" },
       { ...usdc!, functionName: "balanceOf", args: [deployment?.treasury] },
     ],
-    query: { enabled: Boolean(deployment) },
+    query: { enabled: mounted && Boolean(deployment) },
   });
 
   const user = useReadContracts({
@@ -57,7 +60,7 @@ export function useVaultData(deployment: Deployment | undefined) {
       { ...vault!, functionName: "maxDeposit", args: [address] },
       { ...vault!, functionName: "principalOf", args: [address] },
     ],
-    query: { enabled: Boolean(deployment && address) },
+    query: { enabled: mounted && Boolean(deployment && address) },
   });
 
   // Refresh on every new block so accruing yield is visible.
@@ -69,15 +72,19 @@ export function useVaultData(deployment: Deployment | undefined) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [blockNumber, address, chainId]);
 
-  const g = globals.data;
-  const u = user.data;
+  // Held back until the client has hydrated. The header and the page both
+  // read this, and the header commits first: without the gate its results
+  // would be in the cache by the time the page hydrates, and the page would
+  // render figures the server never sent.
+  const g = mounted ? globals.data : undefined;
+  const u = mounted ? user.data : undefined;
   const value = <T,>(entry: { status: string; result?: unknown } | undefined) =>
     entry?.status === "success" ? (entry.result as T) : undefined;
 
   return {
-    isLoading: globals.isLoading,
+    isLoading: !mounted || globals.isLoading,
     /** Reads failed: no node running, or nothing deployed at these addresses. */
-    unreachable: Boolean(deployment) && (globals.isError || g?.[0]?.status === "failure"),
+    unreachable: mounted && Boolean(deployment) && (globals.isError || g?.[0]?.status === "failure"),
     refetch: () => {
       globals.refetch();
       queryClient.invalidateQueries({ queryKey: ["activity"] });

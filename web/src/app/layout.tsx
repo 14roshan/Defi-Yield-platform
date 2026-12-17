@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Azeret_Mono } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { SiteHeader } from "@/components/SiteHeader";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+const beVietnam = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const azeretMono = Azeret_Mono({
-  variable: "--font-azeret-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -23,12 +18,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // Font variables sit on <html> because the theme tokens that use them resolve on :root.
-    <html lang="en" className={`${instrumentSans.variable} ${azeretMono.variable}`}>
-      <body className="min-h-dvh bg-paper">
+    // The font variable sits on <html> because the theme token that uses it resolves on :root.
+    <html lang="en" className={beVietnam.variable}>
+      <body className="min-h-dvh bg-night">
         <Providers>
           <SiteHeader />
-          <main className="mx-auto w-full max-w-5xl px-5 pb-24 sm:px-8">{children}</main>
+          <main className="mx-auto w-full max-w-6xl px-4 pb-24 sm:px-6">{children}</main>
         </Providers>
       </body>
     </html>

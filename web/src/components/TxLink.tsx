@@ -6,7 +6,7 @@ export function TxLink({ href }: { href: string | null }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="ml-1 text-engrave underline decoration-rule underline-offset-2 hover:decoration-engrave"
+      className="ml-1 font-medium text-mint underline decoration-mint/40 underline-offset-2 hover:decoration-mint"
     >
       View on Etherscan
     </a>

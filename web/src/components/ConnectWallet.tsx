@@ -15,12 +15,13 @@ export function ConnectWallet() {
       <Button
         onClick={() => connector && connect({ connector })}
         disabled={!connector || isPending}
+        className="whitespace-nowrap"
       >
         {isPending
           ? "Connecting"
           : error instanceof ProviderNotFoundError
             ? "Install MetaMask first"
-            : "Connect wallet"}
+            : "Connect Wallet"}
       </Button>
     );
   }
@@ -29,8 +30,9 @@ export function ConnectWallet() {
     <button
       onClick={() => disconnect()}
       title="Disconnect"
-      className="figures whitespace-nowrap rounded-panel border border-rule px-3 py-2 text-sm text-ink-soft hover:border-ink-soft hover:text-ink"
+      className="figures flex items-center gap-2 whitespace-nowrap rounded-panel border border-line bg-card-2 px-3 py-2.5 text-sm font-medium text-chalk hover:border-muted"
     >
+      <span className="size-2 rounded-full bg-mint" aria-hidden />
       {shortAddress(address)}
     </button>
   );

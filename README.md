@@ -15,6 +15,10 @@ screen is therefore an annual-equivalent figure for the demo, not a real
 annualised APY. The admin can set that period to one minute, five, ten, thirty,
 an hour, or a real 365 days.
 
+The dashboard reads like a yield aggregator's: a Portfolio and Platform strip
+across the top, network chips, and a vault list. The one vault opens in place to
+show the deposit form, your position, the vault's details and its activity.
+
 ## Live on Sepolia
 
 | Contract | Address |
@@ -116,8 +120,8 @@ pool owes against what it holds, and offers a top-up if it ever falls short.
 ## A demo run
 
 1. On the admin page, send yourself test USDC.
-2. On the vault page, deposit. The first deposit needs an approval, so it is two
-   transactions.
+2. On the vault page, deposit. The vault row is open already; if it is closed,
+   click it. The first deposit needs an approval, so it is two transactions.
 3. Watch. **Yield earned** starts moving within a block and keeps going, with no
    further transactions. On a five-minute year, 1,000 USDC gains roughly 0.27
    USDC a second.

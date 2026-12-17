@@ -106,7 +106,7 @@ export function DepositWithdraw({
 
   return (
     <Panel className="flex flex-col">
-      <div className="grid grid-cols-2 border-b border-rule" role="group" aria-label="Action">
+      <div className="grid grid-cols-2 gap-1 border-b border-line p-1.5" role="group" aria-label="Action">
         {(["deposit", "withdraw"] as const).map((m) => (
           <button
             key={m}
@@ -114,10 +114,8 @@ export function DepositWithdraw({
             aria-pressed={mode === m}
             onClick={() => choose(m)}
             disabled={pending !== null}
-            className={`border-b-2 px-5 py-3 text-sm font-medium ${
-              mode === m
-                ? "border-engrave text-ink"
-                : "border-transparent text-ink-soft hover:text-ink"
+            className={`rounded px-5 py-2.5 text-sm font-semibold transition-colors ${
+              mode === m ? "bg-card-2 text-chalk" : "text-muted hover:text-chalk"
             }`}
           >
             {m === "deposit" ? "Deposit" : "Withdraw"}
@@ -161,7 +159,7 @@ export function DepositWithdraw({
 
         <div aria-live="polite">
           {error ?? problem ? (
-            <Note tone="seal">{error ?? problem}</Note>
+            <Note tone="danger">{error ?? problem}</Note>
           ) : done ? (
             <Note>
               {done}

@@ -7,6 +7,7 @@ import { ChainNotice } from "@/components/ChainNotice";
 import { TxLink } from "@/components/TxLink";
 import { AmountField, Button, LedgerRow, Note, Panel, PanelTitle } from "@/components/ui";
 import { useDeployment } from "@/hooks/useDeployment";
+import { useMounted } from "@/hooks/useMounted";
 import { useTx } from "@/hooks/useTx";
 import { useVaultData } from "@/hooks/useVault";
 import {
@@ -45,20 +46,22 @@ export default function AdminPage() {
   const usdc = deployment?.contracts.USDCToken;
   const vault = deployment?.contracts.YieldVault;
 
+  const mounted = useMounted();
   const isOwner =
+    mounted &&
     chainId === deployment?.chainId &&
     Boolean(address && data.owner && address.toLowerCase() === data.owner.toLowerCase());
   const locked = !isOwner || pending !== null;
 
   return (
     <>
-      <h1 className="mt-8 text-2xl font-semibold tracking-tight">Run the vault</h1>
+      <h1 className="mt-8 text-2xl font-bold tracking-tight text-chalk">Run the vault</h1>
       {data.unreachable || unsupported ? (
         <ChainNotice chainId={viewChainId} unsupported={unsupported} />
       ) : null}
       <div aria-live="polite">
         {error ? (
-          <Note tone="seal">{error}</Note>
+          <Note tone="danger">{error}</Note>
         ) : pending ? (
           <Note>{pending}</Note>
         ) : hash ? (
@@ -80,19 +83,19 @@ export default function AdminPage() {
                 label="Fees collected"
                 value={formatAsset(data.totalFeesCollected, 6)}
                 unit="USDC"
-                tone="seal"
+                tone="danger"
               />
               <LedgerRow
                 label="Fee waiting to be collected"
                 value={formatAsset(data.pendingFee, 6)}
                 unit="USDC"
-                tone="seal"
+                tone="danger"
               />
               <LedgerRow
                 label="Profit it comes from"
                 value={formatAsset(data.pendingProfit, 6)}
                 unit="USDC"
-                tone="engrave"
+                tone="primary"
               />
               <LedgerRow
                 label="Held for depositors"
@@ -172,7 +175,7 @@ export default function AdminPage() {
           <Panel>
             <PanelTitle>Demo speed</PanelTitle>
             <div className="px-5 py-5">
-              <p className="text-sm text-ink-soft">
+              <p className="text-sm text-muted">
                 Sets how much real time the lending pool counts as one year. At{" "}
                 {formatYieldPeriod(data.secondsPerYear)}, 1,000 USDC at {formatBps(data.aprBps)}{" "}
                 earns its full yearly interest in {formatYieldPeriod(data.secondsPerYear)}. Interest
@@ -184,7 +187,7 @@ export default function AdminPage() {
                   return (
                     <Button
                       key={option.label}
-                      tone={active ? "engrave" : "quiet"}
+                      tone={active ? "primary" : "quiet"}
                       aria-pressed={active}
                       disabled={locked}
                       onClick={() =>
@@ -200,7 +203,7 @@ export default function AdminPage() {
                   );
                 })}
               </div>
-              <div className="mt-5 border-t border-rule pt-2">
+              <div className="mt-5 border-t border-line pt-2">
                 <LedgerRow
                   label="Owed to the vault"
                   value={formatAsset(data.poolSupplied, 6)}
@@ -217,13 +220,13 @@ export default function AdminPage() {
                     label="Short of what it owes"
                     value={formatAsset(data.reserveShortfall)}
                     unit="USDC"
-                    tone="seal"
+                    tone="danger"
                   />
                 ) : null}
               </div>
               {data.reserveShortfall ? (
                 <>
-                  <Note tone="seal">
+                  <Note tone="danger">
                     The pool owes more than it holds. Top it up before anyone withdraws.
                   </Note>
                   <Button
@@ -247,7 +250,7 @@ export default function AdminPage() {
           <Panel>
             <PanelTitle>Move time forward</PanelTitle>
             <div className="px-5 py-5">
-              <p className="text-sm text-ink-soft">
+              <p className="text-sm text-muted">
                 Optional. Yield already accrues on its own from the clock above; this jumps the
                 pool&apos;s own calendar ahead for a longer stretch in one go. It works the same on
                 a testnet as it does locally.
@@ -287,7 +290,7 @@ export default function AdminPage() {
           <Panel>
             <PanelTitle>Safety</PanelTitle>
             <div className="px-5 py-5">
-              <p className="text-sm text-ink-soft">
+              <p className="text-sm text-muted">
                 {data.paused
                   ? "Deposits are paused. Withdrawals still work."
                   : "Pausing stops deposits only. Emergency exit also pulls all funds back from the lending pool."}
@@ -306,7 +309,7 @@ export default function AdminPage() {
                   {data.paused ? "Resume deposits" : "Pause deposits"}
                 </Button>
                 <Button
-                  tone="seal"
+                  tone="danger"
                   disabled={locked}
                   onClick={() => send("Pulling funds back", { ...vault!, functionName: "emergencyExit" })}
                 >
@@ -357,7 +360,7 @@ function Setting({
           {action}
         </Button>
       </div>
-      <p className="mt-1.5 text-xs text-ink-soft">{current}</p>
+      <p className="mt-1.5 text-xs text-muted">{current}</p>
     </form>
   );
 }
@@ -384,7 +387,7 @@ function MintPanel({
         }}
       >
         <div>
-          <label htmlFor="mint-to" className="mb-1.5 block text-sm text-ink-soft">
+          <label htmlFor="mint-to" className="mb-1.5 block text-sm text-muted">
             Wallet address
           </label>
           <input
@@ -394,9 +397,9 @@ function MintPanel({
             placeholder="0x"
             spellCheck={false}
             autoComplete="off"
-            className="figures w-full rounded-panel border border-rule bg-paper px-3 py-2.5 text-sm outline-none focus:border-engrave"
+            className="figures w-full rounded-panel border border-line bg-night px-3 py-2.5 text-sm outline-none focus:border-mint"
           />
-          {to && !valid ? <Note tone="seal">That is not a valid address.</Note> : null}
+          {to && !valid ? <Note tone="danger">That is not a valid address.</Note> : null}
         </div>
         <AmountField
           label="Amount"

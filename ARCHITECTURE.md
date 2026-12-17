@@ -67,14 +67,16 @@ Goal: a working, clickable demo of a yield vault (deposit → earn → withdraw,
 
 ## Frontend (Next.js 16 App Router, TypeScript, Tailwind 4, wagmi 3 + viem)
 
-- `/`: share price, rate per simulated year, the length of that year, TVL, fee; deposit (approve, then deposit) and withdraw; your position with the yield it has earned, climbing every block; vault activity. A note spells out that the figures are annual equivalents under a compressed year, not a real annualised APY.
+- `/`: a vault-list dashboard, laid out the way yield aggregators lay one out. A **Portfolio / Platform** strip across the top (deposited, yield earned, daily yield, net rate; TVL, vaults, demo speed), then network chips, an **All vaults / My vault** filter, and the vault row itself — wallet, deposited, APY, daily, TVL, status. Opening the row reveals deposit (approve, then deposit) and withdraw, your position with the yield it has earned climbing every block, the vault's details and its activity. A note spells out that the figures are annual equivalents under a compressed year, not a real annualised APY.
 - `/admin`: revenue and harvest; **demo speed** (1 min / 5 min / 10 min / 30 min / 1 hour / real year) with what the pool owes against what it holds; move time forward; lending rate, fee, deposit cap; send test USDC; pause; emergency exit. Settings unlock only for the owner account.
 - Addresses are keyed by chain id in `web/src/contracts.json`, so one build serves both networks. The connected wallet picks the network; a header selector picks it when disconnected, and an unsupported chain says so rather than showing broken figures.
 - No RainbowKit: it needs a WalletConnect project id. A browser wallet (MetaMask) connects directly, which also works offline.
 - Every figure is a contract read, re-read on each new block, so accrual is visible without reloading. Local polls every second; Sepolia every twelve, batched, to stay inside RPC limits.
 - The yield a position has earned is `maxWithdraw − principalOf`, both from the same per-block batch. It used to come from the event log; some RPC plans cap `eth_getLogs` to ten blocks and refuse anything wider, which left the figure blank on Sepolia.
 - The activity feed still reads the event log and says plainly when the endpoint will not serve it. Nothing else depends on it.
-- Rates are shown as simple yearly rates, not APY: the pool's index does not compound by itself, and under a compressed year an annualised figure would be meaningless.
+- Rates are shown as simple yearly rates, not APY: the pool's index does not compound by itself, and under a compressed year an annualised figure would be meaningless. The strip calls the figure a *net rate per simulated year*, and the row's tag names the length of that year.
+- Dark theme on an indigo ground (`#0b0d1a`), one mint accent for yield and safe actions, amber for a rate, coral for the platform's cut; Be Vietnam Pro throughout, with tabular figures so a ticking number never jitters. Tokens live in `web/src/app/globals.css`.
+- Chain reads and wallet state are gated behind `useMounted()`. The header and the page read the same batch and the header commits first, so without the gate a figure could reach the client's first render but not the server's, and hydration would fail.
 
 ## Repo layout
 

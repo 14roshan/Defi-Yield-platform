@@ -20,13 +20,12 @@ export function PositionPanel({ data, connected }: { data: VaultData; connected:
         : 0n;
   const period = data.secondsPerYear;
   const compressed = period !== undefined && period < 365n * 86_400n;
+
   return (
     <Panel>
       <PanelTitle>Your position</PanelTitle>
       {!connected ? (
-        <p className="px-5 py-5 text-sm text-ink-soft">
-          Connect a wallet to see what you hold here.
-        </p>
+        <p className="px-5 py-5 text-sm text-muted">Connect a wallet to see what you hold here.</p>
       ) : (
         <div className="px-5 py-2">
           <LedgerRow label="Worth now" value={formatAsset(worth, 6)} unit="USDC" />
@@ -35,7 +34,7 @@ export function PositionPanel({ data, connected }: { data: VaultData; connected:
             hint={compressed ? "accruing live" : "includes yield already withdrawn"}
             value={formatAsset(earned, 6)}
             unit="USDC"
-            tone="engrave"
+            tone="primary"
           />
           <LedgerRow label="Deposited" value={formatAsset(principal)} unit="USDC" />
           <LedgerRow label="Shares held" value={formatShares(data.shares)} unit="yUSDC" />
@@ -43,7 +42,7 @@ export function PositionPanel({ data, connected }: { data: VaultData; connected:
         </div>
       )}
       {connected && compressed ? (
-        <p className="border-t border-rule px-5 py-3 text-xs text-ink-soft">
+        <p className="border-t border-line px-5 py-3.5 text-xs leading-relaxed text-dim">
           Earning at the yearly rate every {formatYieldPeriod(period)}, so this figure moves while
           you watch. Withdraw at any time to take it out.
         </p>

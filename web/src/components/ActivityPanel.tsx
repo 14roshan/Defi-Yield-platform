@@ -23,7 +23,7 @@ export function ActivityPanel({
     <Panel>
       <PanelTitle>Vault activity</PanelTitle>
       {!entries?.length ? (
-        <p className="px-5 py-5 text-sm text-ink-soft">
+        <p className="px-5 py-5 text-sm leading-relaxed text-muted">
           {loading
             ? "Reading the vault's history…"
             : unavailable
@@ -35,7 +35,7 @@ export function ActivityPanel({
           {entries.slice(0, 8).map((entry) => (
             <li
               key={entry.id}
-              className="flex items-baseline justify-between gap-4 border-b border-rule-soft py-2.5 text-sm last:border-b-0"
+              className="flex items-baseline justify-between gap-4 border-b border-line-soft py-2.5 text-sm last:border-b-0"
             >
               <span>
                 {link(entry.hash) ? (
@@ -43,20 +43,24 @@ export function ActivityPanel({
                     href={link(entry.hash)!}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline decoration-rule underline-offset-2 hover:decoration-ink"
+                    className="font-medium text-chalk underline decoration-line underline-offset-2 hover:decoration-mint"
                   >
                     {entry.kind}
                   </a>
                 ) : (
-                  entry.kind
+                  <span className="font-medium text-chalk">{entry.kind}</span>
                 )}
-                <span className="figures ml-2 text-xs text-ink-soft">
+                <span className="figures ml-2 whitespace-nowrap text-xs text-dim">
                   {entry.owner ? shortAddress(entry.owner) : "to the platform"}
                 </span>
               </span>
-              <span className={`figures whitespace-nowrap ${entry.owner ? "" : "text-seal"}`}>
+              <span
+                className={`figures whitespace-nowrap font-medium ${
+                  entry.owner ? "text-chalk" : "text-coral"
+                }`}
+              >
                 {formatAsset(entry.assets)}
-                <span className="ml-1 text-ink-soft">USDC</span>
+                <span className="ml-1 font-normal text-dim">USDC</span>
               </span>
             </li>
           ))}

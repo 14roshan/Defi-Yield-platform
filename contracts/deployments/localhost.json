@@ -1,20 +1,20 @@
 {
   "chainId": 31337,
   "network": "localhost",
-  "deployedAt": "2026-12-16T17:02:22.027Z",
-  "startBlock": 3,
+  "deployedAt": "2026-12-17T11:54:02.378Z",
+  "startBlock": 129,
   "explorer": null,
   "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
   "treasury": "0xa0Ee7A142d267C1f36714E4a8F75612F20a79720",
   "transactions": {
-    "USDCToken": "0x0213f4f6308b2c4a580c0dc42923d78ac92e0ada15b3e084f87583b50cecc7e5",
-    "MockLendingPool": "0x78e0fa6bd4c31dd959db34077e2f2094fa931381e23dbe9e1ecaa3f58b6f0f8d",
-    "YieldVault": "0x213227a4f1a0a9ae2812c569f19b27f29af6615672a0a874c095c77e1c0a21d6",
-    "LendingStrategy": "0x0f76294a73371315a221571d0fb5ca72b1f70b0154a23132f6ed38a5df97b7c9"
+    "USDCToken": "0xc26808ceae60f01eaf798ce1ecc7109cbac9be07ec5871d13af6185a4eebb403",
+    "MockLendingPool": "0xf3b00075a35363994c1ad9c7ffc5f04e3657f62a679e211fa645a98dcd948433",
+    "YieldVault": "0x2e483b3739d95c6a1ef2d8b66febcac214bf89db836272e90d65e564b91dcd35",
+    "LendingStrategy": "0x0c17b49fd190285c2387d48cb71edd93b29f36d181f1d6b6f933ad02c24274e6"
   },
   "contracts": {
     "USDCToken": {
-      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "address": "0xA51c1fc2f0D1a1b8494Ed1FE312d7C3a78Ed91C0",
       "abi": [
         {
           "inputs": [
@@ -676,7 +676,7 @@
       ]
     },
     "MockLendingPool": {
-      "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "address": "0x0DCd1Bf9A1b36cE34237eEaFef220932846BCD82",
       "abi": [
         {
           "inputs": [
@@ -1338,7 +1338,7 @@
       ]
     },
     "YieldVault": {
-      "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "address": "0x9A676e781A523b5d0C0e43731313A708CB607508",
       "abi": [
         {
           "inputs": [
@@ -2747,7 +2747,7 @@
       ]
     },
     "LendingStrategy": {
-      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "address": "0x0B306BF915C4d645ff596e518fAf3F9669b97016",
       "abi": [
         {
           "inputs": [
